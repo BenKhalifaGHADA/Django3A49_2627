@@ -30,7 +30,7 @@ class DoctorAdmin(admin.ModelAdmin):
     filter_horizontal=('specialities',)
     list_per_page=5
     fieldsets=(
-        ("Informations personnelles",{"fields":("first_name","last_name","email")}),
+        ("Informations personnelles",{"fields":("username","first_name","last_name","email")}),
         ("Médecin",{"fields":("licence_number","phone","specialities")}),
     )
     def get_readonly_fields(self,request,obj=None):

@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{% static 'AccountApp/css/boostrap.min.css' %}">
+    <title>Liste des médecins</title>
+</head>
+<body>
+    <img src="{% static 'AccountApp/img/logo.png' %}" alt="Image" class="img-fluid">
+   <!--{{doctors}}-->
+   <table>
+    <tr>
+        <th>Licence Number</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Phone</th>
+        <th>Specialities</th>
+    </tr>
+    {% for doctor in doctors %}
+    <tr>
+        <td>{{ doctor.licence_number }}</td>
+        <td>{{ doctor.first_name }}</td>
+        <td>{{ doctor.last_name }}</td>
+        <td>{{ doctor.phone }}</td>
+        <td>
+            {% for speciality in doctor.specialities.all %}
+                {{ speciality.name }}
+            {%empty%}
+            No Speciality found.
+            {% endfor %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No doctors found.</td>
+    {% endfor %}
+   </table>
+   
+</body>
+</html>
