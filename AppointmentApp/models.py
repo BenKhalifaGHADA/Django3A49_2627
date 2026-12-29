@@ -2,6 +2,8 @@ from django.db import models
 from django.core.validators import FileExtensionValidator, MinLengthValidator,RegexValidator 
 from django.utils import timezone
 from django.core.exceptions import ValidationError
+from django.urls import reverse
+
 # Create your models here.
 class Status(models.TextChoices):
     PENDING='Pending','en attente'
@@ -34,6 +36,12 @@ class Appointment(models.Model):
         super().clean()
         if self.appointment_date < timezone.now():
             raise ValidationError("La date du rendez-vous ne peut pas être dans le passé.")
+    # def get_absolute_url(self):
+    #     return reverse('detail_rdv', args=[self.patient_id, self.pk])
+    def get_absolute_url(self):
+        return reverse('detail_rdv_generique', args=[self.pk])
+
+
 class Meta:
     ordering=['appointment_date']
     constraints=[
