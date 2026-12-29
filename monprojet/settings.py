@@ -125,3 +125,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 MEDIA_URL= '/media/' # http://127.0.0.1:8000/media/prescription/ordionnace.pdf
 MEDIA_ROOT= BASE_DIR / 'media' #dossier physique  /media/prescription/ordionnace.pdf
 AUTH_USER_MODEL = 'AccountApp.User'
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'login'

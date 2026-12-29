@@ -8,6 +8,7 @@
 </head>
 <body class="bg-light">
 <div class="container my-4">
+    {% include 'AccountApp/barre_utilisateur.html' %}
     <div class="card shadow-sm" style="max-width: 640px;">
         <div class="card-header bg-primary text-white">
             Rendez-vous du {{ rdv.appointment_date|date:"d/m/Y à H:i" }}
